@@ -36,7 +36,7 @@ import { TiGroup } from "react-icons/ti";
 import { TbNotebook } from "react-icons/tb";
 import { MdOutlinePayment } from "react-icons/md";
 import { BsJournalBookmarkFill } from "react-icons/bs";
-import { FaBookReader } from "react-icons/fa";
+import { FaBookReader, FaBalanceScale } from "react-icons/fa";
 
 const Sidebar = () => {
   const user:any = useAppSelector(selectUser);
@@ -57,6 +57,12 @@ const Sidebar = () => {
     // Keep the navigation consistent so seeded admins/managers can test them.
     const tallyIntegrationAccess = isAdminOrManager;
     const commonItems = [
+      {
+        type: "item",
+        icon: <FaBalanceScale />,
+        label: "Settlement Report",
+        path: "/settlementReport",
+      },
       {
         type: "item",
         icon: <MdOutlineAccountBalance />,
